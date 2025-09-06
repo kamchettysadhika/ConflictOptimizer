@@ -1,0 +1,86 @@
+{
+  "name": "merge-conflict-optimizer",
+  "displayName": "Merge Conflict Optimizer",
+  "description": "Automatically resolve Git merge conflicts using deterministic rules",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:git-commit",
+    "onLanguage:git-rebase",
+    "onCommand:mergeOptimizer.resolveConflicts",
+    "onCommand:mergeOptimizer.scanForConflicts"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "mergeOptimizer.resolveConflicts",
+        "title": "Resolve All Conflicts",
+        "category": "Merge Optimizer"
+      },
+      {
+        "command": "mergeOptimizer.scanForConflicts",
+        "title": "Scan for Conflicts",
+        "category": "Merge Optimizer"
+      },
+      {
+        "command": "mergeOptimizer.previewResolution",
+        "title": "Preview Conflict Resolution",
+        "category": "Merge Optimizer"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "mergeOptimizer.resolveConflicts",
+          "group": "merge@1",
+          "when": "explorerResourceIsFolder"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "mergeOptimizer.previewResolution",
+          "when": "resourceExtname != .git"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Merge Conflict Optimizer",
+      "properties": {
+        "mergeOptimizer.autoResolve": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically resolve conflicts when detected"
+        },
+        "mergeOptimizer.preferNewer": {
+          "type": "boolean",
+          "default": true,
+          "description": "Prefer newer changes when timestamps are available"
+        },
+        "mergeOptimizer.preserveComments": {
+          "type": "boolean",
+          "default": true,
+          "description": "Always preserve comments in conflicts"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "16.x",
+    "typescript": "^4.9.4"
+  },
+  "dependencies": {
+    "simple-git": "^3.15.0"
+  }
+}
